@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Aether Drift — Responsive Canvas Game Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <main class="stage" id="stage">
+      <canvas id="gameCanvas" aria-label="Game canvas" tabindex="0"></canvas>
+
+      <!-- Top HUD -->
+      <header class="hud" id="hud" aria-live="polite">
+        <div class="hud__group">
+          <div class="stat">
+            <span class="stat__label">Score</span>
+            <span class="stat__value" id="scoreValue">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Best</span>
+            <span class="stat__value stat__value--muted" id="bestValue">0</span>
+          </div>
+          <div class="stat stat--combo" id="comboStat" hidden>
+            <span class="stat__label">Combo</span>
+            <span class="stat__value stat__value--accent" id="comboValue">×1</span>
+          </div>
+        </div>
+
+        <div class="hud__group hud__group--center">
+          <div class="integrity" id="livesDisplay" aria-label="Shields remaining"></div>
+        </div>
+
+        <div class="hud__group hud__group--actions">
+          <span class="fps-badge" id="fpsBadge" hidden>60 FPS</span>
+          <button type="button" class="icon-btn" id="debugBtn" title="Toggle debug overlay (F3)" aria-label="Toggle debug overlay" aria-pressed="false">
+            DBG
+          </button>
+          <button type="button" class="icon-btn" id="muteBtn" title="Toggle audio (M)" aria-label="Toggle audio" aria-pressed="false">
+            SFX
+          </button>
+          <button type="button" class="icon-btn" id="pauseBtn" title="Pause game (P / Esc)" aria-label="Pause game" disabled>
+            II
+          </button>
+        </div>
+      </header>
+
+      <!-- Menu Overlay -->
+      <section class="overlay" id="menuOverlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="panel">
+          <p class="eyebrow">HTML5 Canvas 2D Engine</p>
+          <h1 class="panel__title" id="menuTitle">Aether Drift</h1>
+          <p class="panel__desc">
+            A responsive, DPR-aware game engine featuring a fixed-timestep loop, unified input,
+            particles, camera shake, and Web Audio synthesis.
+          </p>
+          <div class="controls-grid">
+            <div class="control-chip"><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</div>
+            <div class="control-chip"><kbd>Space</kbd> / <kbd>Shift</kbd> Dash</div>
+            <div class="control-chip"><kbd>P</kbd> / <kbd>Esc</kbd> Pause</div>
+            <div class="control-chip"><kbd>F3</kbd> Debug HUD</div>
+          </div>
+          <button type="button" class="btn btn--primary" id="startBtn">Launch Game</button>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+        <div class="panel panel--compact">
+          <p class="eyebrow">Simulation Halted</p>
+          <h2 class="panel__title panel__title--sm" id="pauseTitle">Paused</h2>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary" id="resumeBtn">Resume</button>
+            <button type="button" class="btn btn--ghost" id="restartFromPauseBtn">Restart</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section class="overlay" id="gameOverOverlay" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle" hidden>
+        <div class="panel panel--compact">
+          <p class="eyebrow" id="newBestBadge" hidden>New High Score</p>
+          <h2 class="panel__title panel__title--sm" id="gameOverTitle">Signal Lost</h2>
+          <div class="summary-grid">
+            <div class="summary-card">
+              <span class="summary-card__label">Score</span>
+              <span class="summary-card__value" id="finalScore">0</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-card__label">Best</span>
+              <span class="summary-card__value" id="finalBest">0</span>
+            </div>
+            <div class="summary-card">
+              <span class="summary-card__label">Time</span>
+              <span class="summary-card__value" id="finalTime">0s</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn--primary" id="retryBtn">Play Again</button>
+        </div>
+      </section>
+
+      <!-- Touch Controls (shown on touch/coarse-pointer devices while playing) -->
+      <div class="touch-controls" id="touchControls" aria-hidden="true">
+        <div class="joystick" id="joystick">
+          <div class="joystick__ring"></div>
+          <div class="joystick__knob" id="joystickKnob"></div>
+        </div>
+        <button type="button" class="dash-btn" id="dashTouchBtn" aria-label="Dash">
+          <span>DASH</span>
+          <span class="dash-btn__cooldown" id="dashCooldownBar"></span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
